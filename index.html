@@ -927,6 +927,26 @@ stats(); renderPhases(); renderBench(); setStatus("local"); route();
     }catch(err){ const el=document.getElementById("syncStatus"); if(el) el.textContent="That file isn't a backup from this site. Choose the hyrox-backup.json you exported."; }
   });
 })();
+
+/* ---------- Auto-load the saved log from GitHub (read-only, no key needed) ---------- */
+(function(){
+  if(window.claude && typeof window.claude.use==="function") return;
+  let hasLocal=false; try{ hasLocal=!!(localStorage.getItem("hyrox-state")&&localStorage.getItem("hyrox-start")); }catch(e){}
+  const url="https://raw.githubusercontent.com/elahmarmarwan-jpg/Hyrox-program/data/data/elahmarmarwan-jpg.json?t="+Date.now();
+  fetch(url,{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!d.state) return;
+    let localUpd=""; try{ localUpd=localStorage.getItem("hyrox-updated")||""; }catch(e){}
+    if(hasLocal && !(d.updated>localUpd)) return;
+    try{
+      localStorage.setItem("hyrox-state",JSON.stringify(d.state));
+      if(d.updated) localStorage.setItem("hyrox-updated",d.updated);
+      const startChanged = d.start && d.start!==localStorage.getItem("hyrox-start");
+      if(d.start) localStorage.setItem("hyrox-start",d.start);
+      if(startChanged){ location.reload(); return; }
+    }catch(e){}
+    state=norm(d.state); rerender();
+  }).catch(()=>{});
+})();
 </script>
 </body>
 </html>
