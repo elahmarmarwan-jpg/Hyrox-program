@@ -200,7 +200,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
   </section>
 
   <section class="ref">
-    <h2>No-sled swaps</h2>
+    <h2>No sled? Alternatives</h2>
     <div class="tbl"><table>
       <tr><th>Race station</th><th>Do this instead</th><th>How</th></tr>
       <tr><td>Sled push</td><td>Treadmill push</td><td>Use a curved, non-motorised treadmill if there is one. Otherwise a standard treadmill with the motor off, incline 3–5%, hands on the frame, short driving steps, body at 45°. Read distance off the display. If the gym won't allow it: bumper-plate push on a towel, or heavy goblet walking lunges for the same time.</td></tr>
@@ -208,7 +208,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--line);paddin
       <tr><td>Stations &amp; Friday sessions</td><td>Leg press + seated cable row</td><td>In station and simulation work, the push is heavy leg press and the pull is heavy seated cable row, about 8 reps for every 10 m (50 m = 40 reps). Load so the last reps grind. Strength days keep the treadmill push if your treadmill allows it; if not, use leg press there too.</td></tr>
       <tr><td>"Heavy"</td><td>Effort, not kilos</td><td>Heavy means slow, grinding steps you can only hold for 20–40s. Keep rest the same as written.</td></tr>
     </table></div>
-    <div class="note">Before race day, try to book 2–3 sessions somewhere with real sleds at 152 kg / 103 kg, ideally for the Wk 10, 14 and 16 simulations.</div>
+    <div class="note">Your gym has sleds, so the plan uses them. Use these swaps only if a sled is taken or you train somewhere without one. In any session, tap Alternatives next to a sled exercise.</div>
   </section>
 
   <section class="ref">
@@ -365,7 +365,7 @@ const WEEKS = {
   ["Strength B · Upper + Pull","RPE 8","Push press 4×3 · Weighted pull-ups 4×4 · Complex ×4: Rope pull 25m + farmers 100m · Zone 2 35'"],
   ["Stations","Race pace","Back-half stations at race pace, 500m run between: Row 1,000m → Farmers 200m → Lunges 100m → 100 wall balls"],
   ["Optional · Zone 2 / Power","Zone 2","Zone 2 run 40' + 6 strides, easy recovery pace"],
-  ["MAIN · HYROX","RPE 7–8 (80%)","FULL HYROX SIMULATION @ 80% effort: 8×1 km + all 8 stations (race weights, push/pull swaps). First full run-through: learn your pacing, log every split"],
+  ["MAIN · HYROX","RPE 7–8 (80%)","FULL HYROX SIMULATION @ 80% effort: 8×1 km + all 8 stations at race weights. First full run-through: learn your pacing, log every split"],
   REST_FULL]},
  11:{deload:false,days:[
   ["Strength A · Lower","RPE 8","Front squat 3×4 · Deadlift 3×3 · Finisher 4 rounds: sandbag lunge 25m + Treadmill push 25m + 300m run"],
@@ -397,7 +397,7 @@ const WEEKS = {
   ["Strength B · Upper + Pull","RPE 8","Bench press 3×5 · Pull-ups 3×8 · Complex ×4: Rope pull 25m + farmers 100m · Zone 2 35'"],
   ["Stations","Race pace","Back-half stations at race pace, 3' rest between: Row 1,000m → Farmers 200m → Lunges 100m → 100 wall balls"],
   ["Optional · Zone 2 / Power","Zone 2","Zone 2 run 30' + 6 strides"],
-  ["MAIN · HYROX","RPE 8 (85%)","FULL HYROX SIMULATION @ 85% effort: 8×1 km + all 8 stations (race weights, push/pull swaps). Record every split + total"],
+  ["MAIN · HYROX","RPE 8 (85%)","FULL HYROX SIMULATION @ 85% effort: 8×1 km + all 8 stations at race weights. Record every split + total"],
   REST_FULL]},
  15:{deload:false,days:[
   ["Strength A · Lower","RPE 8","Back squat 3×2 · RDL 2×6 · Finisher 4 rounds: Treadmill push 25m + 20 wall balls + 200m run"],
@@ -433,43 +433,56 @@ const WEEKS = {
   ["Rest","—","Full rest. Block complete"]]}
 };
 
-// No-sled gym: in station and main sessions, push = heavy leg press, pull = heavy seated cable row (about 0.8 reps per metre)
-(function(){
-  const reps=m=>Math.max(8,Math.round(parseFloat(m)*0.8));
-  const fix=t=>t
-    .replace(/Treadmill push (?:(\d+)×)?(\d+(?:\.\d+)?)m(,? heavy)?/gi,(_,n,m)=>`Leg press ${n?n+"×":""}${reps(m)} heavy`)
-    .replace(/Rope pull (?:(\d+)×)?(\d+(?:\.\d+)?)m(,? heavy)?/gi,(_,n,m)=>`Seated cable row ${n?n+"×":""}${reps(m)} heavy`)
-    .replace(/4 rounds, heavy: Leg press/,"4 rounds: Leg press");
-  for(let w=1;w<=18;w++) WEEKS[w].days.forEach(d=>{ if(/^(MAIN|Stations)/.test(d[0])) d[2]=fix(d[2]); });
-})();
 // Week layout: Thursday = rest before the main session, Saturday = optional 6th session (weeks 1-17; week 18 is race week)
 for(let w=1;w<=17;w++){ const d=WEEKS[w].days; const t=d[4]; d[4]=d[6]; d[6]=t; }
-// AlphaX solo race on Friday of week 7: weeks 3 and 5-8 adjusted (final Sun..Sat order)
-const ALPHAX = ["Row 800m","Leg press","BBJ","Farmers","Lunges","SkiErg","Cable row","Box jump overs","Bear hug","Wall balls"];
+// AlphaX solo race on Friday of week 7 (8 Jan): sessions from Sat 5 Dec rebuilt with EMOMs + all 10 AlphaX stations (final Sun..Sat order)
+const ALPHAX = ["Row 800m","Sled push","BBJ","Farmers","Lunges","SkiErg","Sled pull","Box jump overs","Bear hug","Wall balls"];
 (function(){
   const S=(w,i,d)=>{ WEEKS[w].days[i]=d; };
-  S(2,6,["Stations · AlphaX intro","RPE 6–7","AlphaX starts today. Learn the two new stations: Box jump overs 5×8 (step down, smooth rhythm), 60s rest · Bear hug sandbag carry 5×40m (heavy, hug high, short steps), 60s rest · then 4 × [400m run @ race pace + 10 box jump overs] · Zone 2 15' to finish"]);
-  S(3,3,["Stations","RPE 7–8","AlphaX stations: Box jump overs 4×15, 60s rest · Bear hug sandbag carry 4×50m (heavy) · Sandbag lunges 4×25m @ 20kg · Row 3×500m @ race pace, 1:1 rest"]);
-  S(3,5,["MAIN · AlphaX","RPE 7","AlphaX format: 10 × [800m run @ RPE 7 + station at 50%] in AlphaX order: Row 400m → Leg press 20 heavy → BBJ 25m → Farmers 100m → Lunges 25m → SkiErg 400m → Cable row 20 heavy → 20 box jump overs → Bear hug 100m → 40 wall balls"]);
-  S(5,1,["Run · Race pace","Race pace","15' warm-up → 8×800m @ race pace, 60s rest → 10' cool-down"]);
-  S(5,3,["Stations","RPE 8","AlphaX back half at race pace, 400m run between: Lunges 50m → SkiErg 800m → Cable row 40 heavy → 40 box jump overs → Bear hug 200m → 80 wall balls"]);
-  S(5,5,["MAIN · AlphaX","Race pace","AlphaX build: 10 × [800m @ race pace + station at 70%] in AlphaX order: Row 560m → Leg press 28 heavy → BBJ 35m → Farmers 140m → Lunges 35m → SkiErg 560m → Cable row 28 heavy → 28 box jump overs → Bear hug 140m → 56 wall balls"]);
+  const ENGINE=["Optional · Engine","Zone 2 / RPE 7","Option A: Zone 2 run 45' · Option B: EMOM 30' steady, rotating 15 cal row / 12 cal SkiErg / 200m run"];
+  // Wk 2 Sat 5 Dec: first AlphaX session
+  S(2,6,["Stations · AlphaX intro","RPE 7","10' warm-up · EMOM 20' (5 rounds): 1) 12 box jump overs 2) 25m bear hug carry 3) 12 wall balls 4) 200m run · rest 3' · 3 rounds: Sled push 25m + Sled pull 25m + 400m run @ race pace · 10' cool-down"]);
+  // Wk 3 (6-12 Dec)
+  S(3,0,["Strength A · Lower","RPE 8","Back squat 5×5 · Trap-bar deadlift 4×5 · Superset ×4: Bulgarian split squat 8/leg + box jump 5 · Finisher EMOM 10': odd minutes sled push 12.5m heavy, even minutes 12 wall balls"]);
+  S(3,1,["Run · AlphaX intervals","Race pace","15' warm-up → 8×800m @ race pace, 60s rest → 10' cool-down"]);
+  S(3,2,["Strength B · Upper + Pull","RPE 8","Strict press 5×5 · Weighted pull-ups 4×5 · Bent-over row 4×8 · Finisher EMOM 12': odd minutes sled pull 12.5m, even minutes farmers carry 40m @ 2×32kg · Zone 2 15'"]);
+  S(3,3,["Stations · EMOM + race","RPE 8","EMOM 24' (4 rounds): 1) 250m row 2) Sled push 12.5m 3) 8 burpee broad jumps 4) 12 box jump overs 5) 25m bear hug carry 6) 15 wall balls · rest 4' · 3 × [400m run @ race pace + Sled pull 12.5m + 20m sandbag lunges]"]);
+  S(3,5,["MAIN · AlphaX","RPE 7","AlphaX format: 10 × [800m run @ RPE 7 + station at 50%] in race order: Row 400m → Sled push 25m → BBJ 25m → Farmers 100m → Lunges 25m → SkiErg 400m → Sled pull 25m → 20 box jump overs → Bear hug 100m → 40 wall balls"]);
+  S(3,6,ENGINE);
+  // Wk 4 (13-19 Dec): lighter week + retests
+  S(4,3,["Stations · Test","Max","TEST: 1,000m SkiErg → 5' → 1,000m Row → 5' → 100 wall balls for time. Compare to baseline"]);
+  S(4,5,["MAIN · AlphaX","RPE 8","TEST: AlphaX front half @ 85%: 5 × [800m run + full station]: Row 800m → Sled push 50m → BBJ 50m → Farmers 200m → Lunges 50m. Log total + splits"]);
+  // Wk 5 (20-26 Dec): peak volume
+  S(5,0,["Strength A · Lower","RPE 8","Front squat 4×5 · Deadlift 4×3 · Walking lunges 3×20m @ 20kg · Finisher 4 rounds: Sled push 25m heavy + 12 box jump overs + 200m run"]);
+  S(5,1,["Run · Race pace","Race pace","15' warm-up → 10×800m @ race pace, 45s rest → 10' cool-down"]);
+  S(5,2,["Strength B · Upper + Pull","RPE 8","Push press 4×4 · Pendlay row 4×6 · Weighted pull-ups 3×5 · Finisher EMOM 15': 1) Sled pull 12.5m 2) 25m bear hug carry 3) 30s farmers hold @ 2×32kg"]);
+  S(5,3,["Stations · back half","RPE 8","AlphaX back half at race pace, 400m run between: Lunges 50m → SkiErg 800m → Sled pull 50m → 40 box jump overs → Bear hug 200m → 80 wall balls · then EMOM 8': odd 15 wall balls, even 10 box jump overs"]);
+  S(5,5,["MAIN · AlphaX","Race pace","AlphaX build: 10 × [800m @ race pace + station at 70%] in race order: Row 560m → Sled push 35m → BBJ 35m → Farmers 140m → Lunges 35m → SkiErg 560m → Sled pull 35m → 28 box jump overs → Bear hug 140m → 56 wall balls"]);
+  S(5,6,ENGINE);
+  // Wk 6 (27 Dec-2 Jan): full simulation
+  S(6,0,["Strength A · Lower","RPE 8","Back squat 4×3 · RDL 3×6 · Finisher EMOM 12': odd minutes sled push 12.5m heavy, even minutes 12 wall balls"]);
   S(6,1,["Run · Speed","Faster than race","15' warm-up → 6×800m faster than race pace, 90s jog → 10' cool-down"]);
-  S(6,3,["Stations","RPE 7","AlphaX front half at race pace, 400m run between: Row 800m → Leg press 40 heavy → BBJ 50m → Farmers 200m"]);
-  S(6,5,["MAIN · AlphaX","RPE 8 (85%)","FULL ALPHAX SIMULATION @ 85%: 10 × [800m + full station]: Row 800m → Leg press 40 heavy → BBJ 50m → Farmers 200m → Lunges 50m → SkiErg 800m → Cable row 40 heavy → 40 box jump overs → Bear hug 200m → 80 wall balls. Log every split"]);
+  S(6,2,["Strength B · Upper + Pull","RPE 7","Push press 3×4 · Weighted pull-ups 3×5 · Finisher 3 rounds: Sled pull 25m + 100m farmers carry + 25m bear hug carry"]);
+  S(6,3,["Stations · race-pace EMOM","RPE 7","EMOM 16' at race pace (4 rounds): 1) 200m row 2) Sled push 12.5m 3) 8 burpee broad jumps 4) 12 box jump overs · then 4×400m @ race pace, 60s rest. Stay fresh for Friday"]);
+  S(6,5,["MAIN · AlphaX","RPE 8 (85%)","FULL ALPHAX SIMULATION @ 85%: 10 × [800m + full station]: Row 800m → Sled push 50m → BBJ 50m → Farmers 200m → Lunges 50m → SkiErg 800m → Sled pull 50m → 40 box jump overs → Bear hug 200m → 80 wall balls. Log every split"]);
   S(6,6,["Optional · Zone 2 / Power","Zone 2","Zone 2 run 30' + mobility, recover from the sim"]);
+  // Wk 7 (3-9 Jan): race week
   WEEKS[7]={deload:false,tag:"Race week",days:[
-    ["Strength A · Lower","RPE 6","Race week: Back squat 3×3 @ 70% · RDL 2×5 · Box jump overs 2×5 · Mobility 15'"],
+    ["Strength A · Lower","RPE 6","Race week: Back squat 3×3 @ 70% · RDL 2×5 · Sled push 3×12.5m, fast not heavy · Box jump overs 2×5 · Mobility 15'"],
     ["Run · Race pace","Race pace","15' easy → 4×800m @ race pace, 2' jog → 10' easy"],
-    ["Strength B · Upper + Pull","RPE 5","Pull-ups 3×5 · Push press 3×3 light · Farmers 2×100m · Zone 2 20'"],
-    ["Stations","RPE 6","Openers: 5 × [400m @ race pace + one station at 25%]: SkiErg, BBJ, Lunges, Box jump overs, Wall balls"],
+    ["Strength B · Upper + Pull","RPE 5","Pull-ups 3×5 · Push press 3×3 light · Sled pull 2×12.5m light · Farmers 2×100m · Zone 2 20'"],
+    ["Stations · openers","RPE 6","Openers: 5 × [400m @ race pace + one station at 25%]: Sled push 12.5m, BBJ 12m, 10 box jump overs, 50m bear hug, 20 wall balls. Leave feeling fresh"],
     ["Rest","—","Full rest: eat well with extra carbs, hydrate, sleep, pack your kit"],
-    ["MAIN · AlphaX race","RPE 9–10","RACE DAY: AlphaX Solo. 10 × [800m run + station]. Run the first 800m at race pace, not faster. Break wall balls into sets of 15–20. Push the last two runs. Log every split"],
+    ["MAIN · AlphaX race","RPE 9–10","RACE DAY: AlphaX Solo. 10 × [800m run + station]. Run the first 800m at race pace, not faster. Short steps on the sled push. Break wall balls into sets of 15–20. Push the last two runs. Log every split"],
     ["Rest","—","Full rest or a 20' walk. Race done"]]};
   WEEKS[8].tag="Recovery";
   S(8,0,["Rest","—","Post-race recovery: 30' walk + mobility"]);
   S(8,5,["MAIN · HYROX","RPE 6","Back to the HYROX build: 6 × [1 km @ RPE 6 + one station at 50%], smooth, no racing"]);
 })();
+// Sleds are back (new gym): sled push and sled pull everywhere; machine options stay as Alternatives
+for(let w=1;w<=18;w++) WEEKS[w].days.forEach(d=>{ d[2]=d[2]
+  .replace(/Heavy treadmill push/g,"Heavy sled push").replace(/Treadmill push/g,"Sled push").replace(/treadmill push/g,"sled push")
+  .replace(/Rope pull/g,"Sled pull").replace(/rope pull/g,"sled pull"); });
 const KICKOFF = ["Kick-off · Baseline test","Max","BASELINE: 15' warm-up → 1 km run time trial → 10' easy → 1,000m SkiErg → rest 5' → 1,000m Row → rest 5' → 100 wall balls (6kg) for time. Write down all four results"];
 
 const DAYN = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
@@ -479,7 +492,7 @@ function readStart(){ try{ const v=localStorage.getItem("hyrox-start"); if(v&&/^
 const START = readStart(); // week 1, day 1
 const END = START + (18*7-1)*86400000;
 const DAY = 86400000;
-const STATIONS = ["SkiErg","Leg press","Cable row","BBJ","Row","Farmers","Lunges","Wall balls"];
+const STATIONS = ["SkiErg","Sled push","Sled pull","BBJ","Row","Farmers","Lunges","Wall balls"];
 
 function sessionsFor(w){
   if(w===0) return [{key:"0-6",w:0,date:new Date(START - DAY),dow:new Date(START - DAY).getUTCDay(),s:KICKOFF}];
@@ -501,6 +514,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;","
 
 /* ---------- Alternatives ---------- */
 const ALT = [
+  [/^(Heavy sled push|Sled push)/i, ["Leg press (8 reps per 10 m)","Treadmill push, motor off","Plate push on a towel"]],
+  [/^Sled pull/i, ["Seated cable row (8 reps per 10 m)","Rope pull to a kettlebell","Inverted row"]],
   [/^Back squat/i, ["Front squat","Goblet squat","Leg press","Hack squat","Safety-bar squat"]],
   [/^Front squat/i, ["Back squat","Goblet squat","Leg press","Hack squat"]],
   [/^Trap-bar (deadlift|DL)/i, ["Conventional deadlift","Sumo deadlift","Kettlebell deadlift","Hip thrust"]],
@@ -691,7 +706,7 @@ function renderBench(){
   let h='<tr><th>Test</th><th>Baseline</th><th>Wk 4</th></tr>';
   tests.forEach(n=>{ h+=`<tr><td>${n}</td><td class="num"><a href="#day-0-6">${tv("0-6",n)}</a></td><td class="num"><a href="#day-${tk(n)}">${tv(tk(n),n)}</a></td></tr>`; });
   document.getElementById("benchTests").innerHTML=h;
-  const sims=[["4-5","Wk 4 · Half (front)"],["6-5","Wk 6 · AlphaX sim @ 85%"],["7-5","Wk 7 · AlphaX race"],["10-5","Wk 10 · Full @ 80%"],["14-5","Wk 14 · Full @ 85%"],["16-5","Wk 16 · Full race effort"],["17-5","Wk 17 · Half @ race pace"],["18-5","Wk 18 · Final test"]];
+  const sims=[["4-5","Wk 4 · AlphaX front half"],["6-5","Wk 6 · AlphaX sim @ 85%"],["7-5","Wk 7 · AlphaX race"],["10-5","Wk 10 · Full @ 80%"],["14-5","Wk 14 · Full @ 85%"],["16-5","Wk 16 · Full race effort"],["17-5","Wk 17 · Half @ race pace"],["18-5","Wk 18 · Final test"]];
   let s='<tr><th>Simulation</th><th>Total time</th></tr>';
   sims.forEach(([k,n])=>{ s+=`<tr><td><a href="#day-${k}">${n}</a></td><td class="num">${tot(k)}</td></tr>`; });
   document.getElementById("benchSims").innerHTML=s;
