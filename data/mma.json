@@ -1,7 +1,27 @@
 {
  "app": "mma-2027",
- "updated": "2026-12-24T08:59:38.867Z",
- "done": {},
+ "updated": "2026-12-24T09:04:18.517Z",
+ "done": {
+  "2026-12-18": true,
+  "2026-12-23": true
+ },
  "times": {},
- "sessions": []
+ "sessions": [
+  {
+   "date": "2026-12-18",
+   "title": "Benchmark: half race",
+   "type": "Simulation",
+   "phase": "AlphaX",
+   "week": null,
+   "note": "50 min planned"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Stations circuit",
+   "type": "Stations",
+   "phase": "AlphaX",
+   "week": null,
+   "note": "60 min planned"
+  }
+ ]
 }
