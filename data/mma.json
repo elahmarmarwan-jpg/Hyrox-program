@@ -1,7 +1,22 @@
 {
  "app": "mma-2027",
- "updated": "2026-12-24T08:50:50.836Z",
- "done": {},
+ "updated": "2026-12-24T08:55:32.156Z",
+ "done": {
+  "2026-12-05": true,
+  "2026-12-07": true,
+  "2026-12-08": true,
+  "2026-12-12": true,
+  "2026-12-18": true
+ },
  "times": {},
- "sessions": []
+ "sessions": [
+  {
+   "date": "2026-12-18",
+   "title": "Benchmark: half race",
+   "type": "Simulation",
+   "phase": "AlphaX",
+   "week": null,
+   "note": "50 min planned"
+  }
+ ]
 }
