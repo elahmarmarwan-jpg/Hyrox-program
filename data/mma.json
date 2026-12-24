@@ -1,12 +1,9 @@
 {
  "app": "mma-2027",
- "updated": "2026-12-24T08:55:32.156Z",
+ "updated": "2026-12-24T08:58:28.968Z",
  "done": {
-  "2026-12-05": true,
-  "2026-12-07": true,
-  "2026-12-08": true,
-  "2026-12-12": true,
-  "2026-12-18": true
+  "2026-12-18": true,
+  "2026-12-23": true
  },
  "times": {},
  "sessions": [
@@ -17,6 +14,14 @@
    "phase": "AlphaX",
    "week": null,
    "note": "50 min planned"
+  },
+  {
+   "date": "2026-12-23",
+   "title": "Stations circuit",
+   "type": "Stations",
+   "phase": "AlphaX",
+   "week": null,
+   "note": "60 min planned"
   }
  ]
 }
