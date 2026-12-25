@@ -1,11 +1,12 @@
 {
  "app": "mma-2027",
- "updated": "2026-12-24T09:17:28.196Z",
+ "updated": "2026-12-25T07:27:21.769Z",
  "done": {
   "2026-12-18": true,
   "2026-12-23": true,
   "2026-12-21": true,
-  "2026-12-20": true
+  "2026-12-20": true,
+  "2026-12-25": true
  },
  "times": {},
  "sessions": [
@@ -40,6 +41,14 @@
    "phase": "AlphaX",
    "week": null,
    "note": "60 min planned"
+  },
+  {
+   "date": "2026-12-25",
+   "title": "Strength: pull & carry",
+   "type": "Strength",
+   "phase": "AlphaX",
+   "week": null,
+   "note": "50 min planned"
   }
  ]
 }
