@@ -1,13 +1,14 @@
 {
  "app": "mma-2027",
- "updated": "2026-12-27T12:27:31.664Z",
+ "updated": "2026-12-29T05:30:20.755Z",
  "done": {
   "2026-12-18": true,
   "2026-12-23": true,
   "2026-12-21": true,
   "2026-12-20": true,
   "2026-12-26": true,
-  "2026-12-27": true
+  "2026-12-27": true,
+  "2026-12-29": true
  },
  "times": {},
  "sessions": [
@@ -58,6 +59,14 @@
    "phase": "AlphaX",
    "week": null,
    "note": "45 min planned"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "Fast 400s",
+   "type": "Run",
+   "phase": "AlphaX",
+   "week": null,
+   "note": "50 min planned"
   }
  ]
 }
