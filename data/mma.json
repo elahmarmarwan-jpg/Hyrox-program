@@ -1,6 +1,6 @@
 {
  "app": "mma-2027",
- "updated": "2026-12-29T05:30:20.755Z",
+ "updated": "2026-12-30T07:03:15.427Z",
  "done": {
   "2026-12-18": true,
   "2026-12-23": true,
@@ -8,7 +8,8 @@
   "2026-12-20": true,
   "2026-12-26": true,
   "2026-12-27": true,
-  "2026-12-29": true
+  "2026-12-29": true,
+  "2026-12-30": true
  },
  "times": {},
  "sessions": [
@@ -67,6 +68,14 @@
    "phase": "AlphaX",
    "week": null,
    "note": "50 min planned"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "8 race stations × 2",
+   "type": "Stations",
+   "phase": "AlphaX",
+   "week": null,
+   "note": "85 min planned"
   }
  ]
 }
